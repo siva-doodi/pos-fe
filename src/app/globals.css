@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body { margin: 0; }
+  body {
+    min-height: 100dvh;
+    color: #10231b;
+    font: 14px/1.4 Inter, system-ui, sans-serif;
+    padding-top: env(safe-area-inset-top, 0px);
+    overflow-wrap: anywhere;
+    background: radial-gradient(900px 380px at 15% -80px, #d3f1e3, transparent 70%), #f1f6f4;
+  }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid #0a8f5d; outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .paper { transform: none !important; }
+}
+
+/* Print only the receipt (80mm thermal paper). */
+@page { size: 80mm auto; margin: 0; }
+
+@media print {
+  body * { visibility: hidden; }
+  .paper, .paper * { visibility: visible; }
+  .paper { position: absolute; left: 0; top: 0; width: 80mm; animation: none !important; transform: none !important; }
+}
