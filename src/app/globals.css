@@ -29,3 +29,11 @@
   .paper, .paper * { visibility: visible; }
   .paper { position: absolute; left: 0; top: 0; width: 80mm; animation: none !important; transform: none !important; }
 }
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
